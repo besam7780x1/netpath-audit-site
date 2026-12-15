@@ -1,0 +1,427 @@
+﻿<!doctype html>
+<html lang="ar" dir="rtl" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NetPath-Audit: تدقيق مسارات الهجوم في جدران حماية الشركات</title>
+<meta name="description" content="برنامج ويندوز يقرأ إعدادات Cisco IOS وCisco ASA وFortiGate دون اتصال، ويُظهر كل طريق يصل إلى خوادمك مع السطر الذي فتحه.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NetPath-Audit: تدقيق جدران الحماية دون اتصال">
+<meta property="og:description" content="مسارات الهجوم، ترتيب الإصلاح، وربط إرشادي بضوابط NCA ECC، من ملفات الإعداد فقط.">
+<meta property="og:image" content="https://besam7780x1.github.io/netpath-audit-site/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="canonical" href="https://besam7780x1.github.io/netpath-audit-site/">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #f4f4f4; --p-ink: #111111; --p-muted: #6b6b6b;
+  --p-accent: #1a4be0; --p-accent-ink: #ffffff; --p-action: #1a4be0; --p-action-ink: #ffffff;
+  --p-inv-bg: #111111; --p-inv-surface: #1e1e1e; --p-inv-ink: #ffffff; --p-inv-muted: #9a9a9a;
+  --p-inv-accent: #ffffff; --p-inv-accent-ink: #111111; --p-inv-action: #ffffff; --p-inv-action-ink: #111111;
+  --font-display: "Instrument Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-text: "Instrument Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.028em;
+  --display-tracking-xl: -0.036em;
+  --display-stretch: 96%;
+  --ly-scale: 1.04;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/terminal-run/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/marquee-row/moment.js">
+<style>
+  /* Arabic script joins its letters: no negative tracking on Arabic headings */
+  :root { --display-tracking: 0; --display-tracking-xl: 0; }
+  /* the hero's lit sky ground and the product's real screen as the main piece */
+  .hero__art { background:
+      radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--ground-surface) 80%, white), transparent 70%),
+      radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--ground-bg) 80%, var(--ground-accent)), transparent 70%),
+      var(--ground-bg); }
+  .hero__art > .ly-piece--main { overflow: hidden; border-radius: var(--r-md); background: #0d1117; box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 24px 48px -24px rgb(0 0 0 / .45); }
+  .hero__art > .ly-piece--main > img { display: block; width: 100%; height: auto; max-width: none; }
+  .hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 300px; z-index: 2; background: #fff; border-radius: var(--r-md); padding: 16px 18px; box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 14px 32px -18px rgb(0 0 0 / .35); }
+  .d-card__row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .d-card__row h5 { margin: 0; font: 500 14px/1.3 var(--font-text); }
+  .d-chip { font: 500 12px/1 var(--font-text); padding: 5px 8px; border-radius: 999px; background: #fde8e6; color: #a3271b; }
+  .d-note__line { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 13px; color: #3d4247; border-top: 1px solid rgb(0 0 0 / .06); }
+  .d-note__line i { width: 18px; height: 18px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #e8eefc; color: #1a4be0; font-style: normal; font-size: 12px; font-weight: 700; }
+  .d-note__line b { font-weight: 500; color: #16181a; }
+  .d-mono { font-family: var(--font-mono); font-size: 12px; }
+  .hero__proof { font-size: var(--t-small); color: var(--muted); }
+  @media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 270px; } }
+
+  /* the four checks: one panel height, the card grounds from the mesh family */
+  #checks .panel { --p-h: 300px; }
+  @media (max-width: 639px) { #checks .panel { --p-h: 200px; } }
+
+  /* app-frame (sections-library.md, app-frame) */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+
+  /* NCA controls as ruled rows */
+  .ctl { display: grid; grid-template-columns: 120px minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-5); padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .ctl > :first-child { font-family: var(--font-mono); font-size: 15px; direction: ltr; text-align: right; }
+  .ctl > :last-child { color: var(--muted); }
+  @media (max-width: 639px) { .ctl { grid-template-columns: 1fr; gap: 2px; } }
+  #nca [data-moment] { margin-top: var(--s-7); }
+  .nw { white-space: nowrap; }
+  .lic-icons { display: flex; gap: var(--s-4); align-items: center; }
+  #checks .dg .dg-cap { color: #1d2430; }
+  .ground-inverse .app.ui { border-color: rgb(255 255 255 / .2); }
+  /* under 380px the long Arabic label and the name do not fit beside the menu button: the action stays in the hero and the sheet */
+  @media (max-width: 379px) { .nav:not(.is-open) .nav__actions { display: none; } .nav:not(.is-open) .nav__toggle { margin-right: auto; margin-left: 0; } }
+  .close__word { font-size: 13.4vw; line-height: 1.05; }
+  @media (min-width: 1440px) { .close__word { font-size: 193px; } }
+  @media (max-width: 639px) { .close__word { font-size: 13.4vw; } }
+</style>
+</head>
+<body>
+<!-- type: software (NetPath-Audit, an offline firewall attack-path auditor for Saudi companies)
+     deal: hero collage, palette white-link-blue (second: graphite-orange is the product's own dark amber screen), type instrument + IBM Plex Sans Arabic for the Arabic, radius sharp, ground sky,
+           nav nav-centre, close close-word, footer footer-statement, rhythm dark-band, buttons pill, mark stack, card grounds gradient-mesh
+     moments: marquee-row (re-dealt: letters-assemble splits letters and breaks joined Arabic script), last row of #nca -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">انتقل إلى المحتوى</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>NetPath-Audit</a>
+    <nav class="nav__links" aria-label="الرئيسية">
+      <div class="nav__item"><a class="nav__link" href="#checks">الفحوص</a></div>
+      <div class="nav__item"><a class="nav__link" href="#app">البرنامج</a></div>
+      <div class="nav__item"><a class="nav__link" href="#nca">ضوابط NCA</a></div>
+      <div class="nav__item"><a class="nav__link" href="#pricing">الترخيص</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">الأسئلة</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="en.html" lang="en" hreflang="en">English</a>
+      <a class="btn btn--primary" href="mailto:besam7780x1@gmail.com?subject=NetPath-Audit%20trial">اطلب نسخة تجريبية</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="القائمة">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">تدقيق مسارات الهجوم في جدران حماية شركتك</h1>
+        <p class="hero__lead">يقرأ إعدادات Cisco IOS وCisco ASA وFortiGate، ويُظهر كل طريق يصل من الإنترنت أو شبكة الموظفين إلى خوادمك، مع السطر الذي فتحه. يعمل على جهاز ويندوز واحد دون إنترنت.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="mailto:besam7780x1@gmail.com?subject=NetPath-Audit%20trial">اطلب نسخة تجريبية</a><a class="btn btn--secondary" href="#app">شاهد البرنامج</a></div>
+        <p class="hero__proof">النسخة التجريبية تفحص حتى 3 أجهزة.</p>
+      </div>
+      <div class="hero__art span-6 start-7" role="img" aria-label="شاشة NetPath-Audit: تسعة مسارات هجوم بين الإنترنت وشبكة الموظفين والخوادم، وبطاقة أول إصلاح">
+        <div class="ly-piece ly-piece--main" aria-hidden="true" dir="ltr">
+          <img src="img/netpath-graph.webp" alt="" width="1680" height="1080" fetchpriority="high" data-source="client" data-subject="NetPath-Audit attack path view of the multi-vendor lab">
+        </div>
+        <div class="ly-piece ly-piece--note d-card" aria-hidden="true" data-ly-steps="700">
+          <div class="d-card__row"><h5>أصلح أولاً</h5><span class="d-chip" data-step data-step-at="4">5 مسارات</span></div>
+          <div class="d-note__line" data-step><i>1</i><span><b class="d-mono" dir="ltr">FW-CORE · STAFF_IN</b> سطر 46</span></div>
+          <div class="d-note__line" data-step><i>2</i><span>يسمح بـ <b class="d-mono">tcp/445</b> من شبكة الموظفين</span></div>
+          <div class="d-note__line" data-step><i>3</i><span>تضييقه يقطع <b>خمسة مسارات</b></span></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section g2" id="checks" aria-labelledby="checks-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="checks-h">أربعة فحوص في كل تقرير. <span class="muted">من ملفات الإعداد وحدها، دون الدخول إلى الأجهزة.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>يقرأ ثلاث منصات</h3>
+            <p>يعرف نوع الجهاز من محتوى الملف، ثم يتبع الحزمة عبر قوائم ACL وNAT والتوجيه وسياسات FortiGate.</p>
+            <div class="panel" data-fx="gradient-mesh" data-fx-seed="21" data-fx-params='{"drift":0}' dir="ltr">
+              <div class="dg" data-diagram='{"layout":"lanes","alt":"ملف الإعداد يُقرأ مرة واحدة ويُحلَّل لأجهزة Cisco IOS وCisco ASA وFortiGate.","curve":"curve","input":{"label":"config","icon":"ui:file-text"},"core":{"label":"NetPath","icon":"ui:box"},"lanes":[{"label":"IOS","icon":"si:cisco","done":true},{"label":"ASA","icon":"si:cisco","done":true},{"label":"FortiGate","icon":"si:fortinet","done":true}]}'></div>
+            </div>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3>يرتّب الإصلاح حسب الأثر</h3>
+            <p>كل قاعدة تُعطى عدد المسارات التي تمر بها، فتبدأ بالسطر الذي يقطع أكثرها.</p>
+            <div class="panel" data-fx="gradient-mesh" data-fx-seed="34" data-fx-params='{"drift":0}' dir="ltr">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:360px;--ax:max(24px, 50% - 180px);--ay:40px;--ay-sm:24px" data-ui-loop>
+                <div class="ui ui-panel ui-checks" data-ui="checklist">
+                  <div class="ui-checks__head">
+                    <div class="ui-title">Fix first</div>
+                    <span class="ui-spacer"></span>
+                    <div class="ui-meta" data-checks-count>2 of 5 reviewed</div>
+                  </div>
+                  <div class="ui-checks__bar"><i data-checks-bar style="--k:0.4"></i></div>
+                  <ul class="ui-checks__list">
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">FW-CORE STAFF_IN line 46 · 5 paths</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">FW-CORE STAFF_IN line 47 · 5 paths</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">FW-EDGE policy web-in · 5 paths</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">FW-EDGE policy vendor-rdp · 5 paths</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">FW-EDGE dmz-to-servers · 5 paths</span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>يكشف القواعد التي لا تعمل</h3>
+          <p>قاعدة منع لا تُطابَق أبداً لأن سطراً قبلها يسمح بنفس الحركة، وقوائم معرّفة لا تُطبَّق على أي منفذ.</p>
+          <div class="panel" data-fx="gradient-mesh" data-fx-seed="47" data-fx-params='{"drift":0}' dir="ltr">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:32px;--ay:calc(100% - 180px);--ay-sm:calc(100% - 180px)">
+              <div class="ui ui-notify" data-ui="notify">
+                <ul class="ui-notify__list" data-notify-list>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M8 2.5 14 13H2z"/><path d="M8 7v2.5"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Shadowed deny · FW-CORE<time>line 48</time></span><span class="ui-note__body">Line 47 already permits all of its traffic</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M8 2.5 14 13H2z"/><path d="M8 7v2.5"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Any source to 445/SMB<time>line 44</time></span><span class="ui-note__body">FW-CORE TRANSIT_IN permits tcp any</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Unused ACL OLD_PARTNER<time>line 50</time></span><span class="ui-note__body">Defined, applied to no interface or NAT rule</span></span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>يفحص الإدارة والسجلات</h3>
+          <p>Telnet مفعّل، أو إدارة مفتوحة من الإنترنت، أو جهاز بلا خادم Syslog: كلها تظهر في التقرير مع الإصلاح.</p>
+          <div class="panel" data-fx="gradient-mesh" data-fx-seed="58" data-fx-params='{"drift":0}' dir="ltr">
+            <div class="stage stage--fade-b"><div class="at-right to-edge" style="--ax:32px;--ay:56px">
+              <div class="ui ui-panel ui-toggles" data-ui="toggles">
+                <div class="ui-head">
+                  <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>
+                  <div class="ui-title">FW-EDGE management</div>
+                  <span class="ui-spacer"></span>
+                  <div class="ui-meta" data-tg-count>2 of 4 on</div>
+                </div>
+                <ul class="ui-toggles__list">
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">HTTPS admin on port1</span><span class="ui-tg__sub">port1 faces the Internet</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="HTTPS admin on port1"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">SSH admin on port1</span><span class="ui-tg__sub">No trusted hosts set</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="SSH admin on port1"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Syslog server</span><span class="ui-tg__sub">None configured</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Syslog server"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Traffic log, policy 2</span><span class="ui-tg__sub">vendor-rdp leaves no trace</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Traffic log on policy 2"><i></i></button></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="app" aria-labelledby="app-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 id="app-h" class="span-5">كل مسار هجوم والسطر الذي فتحه</h2>
+        <p class="span-6 start-7">القائمة تعرض المسارات من الأخطر، وكل مسار يحمل أسطر ACL وNAT التي سمحت به في كل جهاز. نفس الفحص يعمل من سطر الأوامر ويكتب التقرير بالعربية والإنجليزية. <a class="link" href="#faq">ما الذي يحتاجه التشغيل</a></p>
+      </div>
+      <div class="ui app fill" role="img" aria-label="نافذة NetPath-Audit: قائمة تسعة مسارات هجوم بجانب فحص من سطر الأوامر لجهازين" data-ui-pause-host dir="ltr">
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="Queued" data-work="Tracing" data-done="Traced">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">NetPath-Audit <i>/</i> <b>Attack paths</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 12.5 6 7l3 3 4.5-6.5"/></svg>Paths<em>9</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Fix first<em>5</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="2"/></svg>Blast</span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 4h10M3 8h10M3 12h6"/></svg>Rules<em>11</em></span>
+                <span class="ui-win__label">Devices</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>FW-EDGE</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>FW-CORE</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Entry</span><span>Path</span><span>Severity</span><span>Score</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">ST</span><span class="ui-win__who">Staff</span><span class="ui-win__sub">files-core · tcp/3389, tcp/445</span><span class="ui-win__st is-you" data-st>Critical</span><span class="ui-win__age">10</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">IN</span><span class="ui-win__who">Internet</span><span class="ui-win__sub">web-dmz → db-core · tcp/3306</span><span class="ui-win__st is-you" data-st>Critical</span><span class="ui-win__age">5</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">IN</span><span class="ui-win__who">Internet</span><span class="ui-win__sub">web-dmz → files-core · tcp/445</span><span class="ui-win__st is-you" data-st>Critical</span><span class="ui-win__age">5</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">ST</span><span class="ui-win__who">Staff</span><span class="ui-win__sub">files-core → db-core · tcp/3306</span><span class="ui-win__st is-you" data-st>Critical</span><span class="ui-win__age">5</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">ST</span><span class="ui-win__who">Staff</span><span class="ui-win__sub">staff-pc → files-core · tcp/445</span><span class="ui-win__st is-you" data-st>Critical</span><span class="ui-win__age">5</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">IN</span><span class="ui-win__who">Internet</span><span class="ui-win__sub">web-dmz → db-core → files-core</span><span class="ui-win__st" data-st>High</span><span class="ui-win__age">3.33</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">IN</span><span class="ui-win__who">Internet</span><span class="ui-win__sub">web-dmz → files-core → db-core</span><span class="ui-win__st" data-st>High</span><span class="ui-win__age">3.33</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">ST</span><span class="ui-win__who">Staff</span><span class="ui-win__sub">staff-pc → files-core → db-core</span><span class="ui-win__st" data-st>High</span><span class="ui-win__age">3.33</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">ST</span><span class="ui-win__who">Staff</span><span class="ui-win__sub">staff-pc → web-dmz → files-core</span><span class="ui-win__st" data-st>High</span><span class="ui-win__age">2.5</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop>
+          <div class="ui ui-panel ui-term" data-ui="terminal-run">
+            <div class="ui-term__head">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-term__title">NetPath-Audit</span>
+              <span class="ui-meta">PowerShell</span>
+              <span class="ui-spacer"></span>
+              <span class="ui-chip ui-chip--plain ui-term__branch">offline</span>
+            </div>
+            <div class="ui-term__screen" data-term-screen>
+              <div class="ui-term__track" data-term-track>
+                <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/<span class="ui-term__up">audit/</span>labs</span><span class="ui-term__sig">&gt;</span><span class="ui-term__typed" data-term-cmd>netpath scan multivendor</span></div>
+                <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>3 of 3 files</span></div>
+                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">fw-edge.conf</span><span class="ui-term__n">FortiGate</span><span class="ui-term__t">6</span></div>
+                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">fw-core.cfg</span><span class="ui-term__n">Cisco ASA</span><span class="ui-term__t">5</span></div>
+                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">assets.yaml</span><span class="ui-term__n">zones</span><span class="ui-term__t">4</span></div>
+                <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
+                <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Paths</span><span class="ui-term__val">9</span><span class="ui-term__dim">(5 critical)</span></div>
+                <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Findings</span><span class="ui-term__val">11</span><span class="ui-term__dim">(6 controls)</span></div>
+                <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Done</b><span class="ui-term__dim">report.html, report-ar.html</span></div>
+                <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~/<span class="ui-term__up">audit/</span>labs</span><span class="ui-term__sig">&gt;</span><span class="ui-term__typed"></span><i class="ui-term__caret" aria-hidden="true"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="nca" aria-labelledby="nca-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="nca-h">ستة ضوابط من <bdi class="nw" dir="ltr">NCA ECC-1:2018</bdi>. <span class="muted">ربط إرشادي، وليس تقييم امتثال رسمي.</span></h2>
+      </div>
+      <div role="table" aria-label="الضوابط التي يربط بها التقرير">
+        <div class="ctl" role="row"><span role="cell">2-2-3-4</span><span role="cell">إدارة صلاحيات الوصول الهامة</span><span role="cell">إدارة الأجهزة من مصادر غير محددة</span></div>
+        <div class="ctl" role="row"><span role="cell">2-5-3-1</span><span role="cell">عزل الشبكات وتقسيمها بجدران الحماية</span><span role="cell">مسارات الهجوم والقواعد الواسعة</span></div>
+        <div class="ctl" role="row"><span role="cell">2-5-3-5</span><span role="cell">تقييد خدمات الشبكة والبروتوكولات والمنافذ</span><span role="cell">منافذ حساسة مفتوحة لأي مصدر</span></div>
+        <div class="ctl" role="row"><span role="cell">2-8-3-3</span><span role="cell">تشفير البيانات أثناء النقل</span><span role="cell">Telnet وHTTP لإدارة الأجهزة</span></div>
+        <div class="ctl" role="row"><span role="cell">2-12-3-1</span><span role="cell">تفعيل سجلات الأحداث على الأصول الحساسة</span><span role="cell">سياسات تسمح بالحركة دون تسجيل</span></div>
+        <div class="ctl" role="row"><span role="cell">2-12-3-3</span><span role="cell">تقنيات جمع السجلات مثل SIEM</span><span role="cell">أجهزة بلا خادم Syslog</span></div>
+      </div>
+      <div data-moment="marquee-row" data-moment-opts='{"speed": 32}' dir="ltr">
+        <ul class="mo-mq__track"><li>access-list</li><li>object-group</li><li>static NAT</li><li>nat (inside,outside)</li><li>security-level</li><li>config firewall policy</li><li>config firewall vip</li><li>trusthost</li><li>line vty</li><li>ip http server</li><li>logging host</li><li>ip route</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="pricing" aria-labelledby="pricing-h">
+    <div class="wrap">
+      <div class="group"><div class="grid grid--top">
+        <div class="span-4 stack-4">
+          <h2 id="pricing-h">الترخيص</h2>
+          <p>ترخيص لكل جهة، يصلك ملفاً موقّعاً ويُفعَّل دون اتصال.</p>
+          <p>النسختان تعملان دون إنترنت، وتكتبان التقرير بالعربية والإنجليزية، وتربطان النتائج بضوابط NCA.</p>
+          <p class="lic-icons"><img class="ic ic-40" data-icon="logos:microsoft-windows-icon" src="assets/icons/microsoft-windows-icon.svg" alt="Microsoft Windows" width="40" height="40"><img class="ic ic-40" data-icon="si:cisco" src="assets/icons/cisco.svg" alt="Cisco" width="40" height="40"><img class="ic ic-40" data-icon="si:fortinet" src="assets/icons/fortinet.svg" alt="Fortinet" width="40" height="40"></p>
+          <a class="link" href="#faq">أسئلة الترخيص</a>
+        </div>
+        <div class="card card--plan span-4 start-5">
+          <h3>تجريبية</h3>
+          <p class="muted">لتجربة الفحص على شبكتك قبل الشراء</p>
+          <div class="price"><span class="t-stat">مجاناً</span></div>
+          <a class="btn btn--secondary" href="mailto:besam7780x1@gmail.com?subject=NetPath-Audit%20trial%20copy">احصل على الملف</a>
+          <ul class="checks">
+            <li>حتى 3 أجهزة في الفحص</li>
+            <li>كل الفحوص والتقارير</li>
+            <li>علامة «نسخة تجريبية» على التقارير</li>
+            <li>مختبران جاهزان للتجربة</li>
+          </ul>
+        </div>
+        <div class="card card--plan is-featured span-4 start-9">
+          <h3>مرخّصة</h3>
+          <p class="muted">لفرق الشبكات والأمن وشركات الاستشارات</p>
+          <div class="price"><span class="t-stat">السعر عند الطلب</span></div>
+          <a class="btn btn--secondary" href="mailto:besam7780x1@gmail.com?subject=NetPath-Audit%20quote">اطلب عرض سعر</a>
+          <ul class="checks">
+            <li>عدد الأجهزة حسب الترخيص</li>
+            <li>اسم جهتك على كل تقرير</li>
+            <li>مدة ترخيص محددة بتاريخ</li>
+            <li>تفعيل بملف واحد دون اتصال</li>
+          </ul>
+        </div>
+      </div></div>
+      <div class="grid grid--top" id="faq">
+        <div class="span-5 stack-4">
+          <h3 class="t-card" id="faq-h">أسئلة قبل الشراء</h3>
+          <p class="muted">ما يسأله فريق الشبكات قبل أول فحص.</p>
+          <a class="link" href="#contact">راسلنا بسؤالك</a>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>هل يرسل البرنامج بياناتنا إلى أي مكان؟</h3><p>لا. يعمل دون اتصال ولا يرسل أي بيانات استخدام. الملفات والتقارير تبقى على جهازك.</p></div>
+          <div class="faq__item"><h3>هل يدخل إلى الأجهزة نفسها؟</h3><p>لا. يقرأ نسخاً من ملفات الإعداد تصدّرها أنت، فلا يحتاج كلمات مرور ولا وصولاً للشبكة.</p></div>
+          <div class="faq__item"><h3>ما الأجهزة المدعومة؟</h3><p>Cisco IOS وCisco ASA وFortiGate. يعرف النوع من محتوى الملف، فتضع الملفات في مجلد واحد.</p></div>
+          <div class="faq__item"><h3>هل تقرير NCA تقييم امتثال رسمي؟</h3><p>لا. هو ربط إرشادي لستة ضوابط من ECC-1:2018 يساعد فريقك قبل التقييم الرسمي.</p></div>
+          <div class="faq__item"><h3>ما الذي يحتاجه التشغيل؟</h3><p>جهاز ويندوز 64-بت. تفك الملف المضغوط وتشغّل البرنامج، دون تثبيت ودون Python.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">جرّب الفحص على أجهزتك</h2><p class="t-lead">النسخة التجريبية تفحص حتى 3 أجهزة، دون اتصال.</p></div>
+        <a class="btn btn--primary" href="mailto:besam7780x1@gmail.com?subject=NetPath-Audit%20trial">اطلب نسخة تجريبية</a>
+      </div>
+      <p class="close__word" aria-hidden="true" dir="ltr">NetPath-Audit</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>NetPath-Audit</a>
+          <p class="footer__lede">تدقيق جدران الحماية دون اتصال.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>المنتج</h3><ul><li><a href="#checks">الفحوص</a></li><li><a href="#app">البرنامج</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>الامتثال</h3><ul><li><a href="#nca">ضوابط NCA</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>الترخيص</h3><ul><li><a href="#pricing">النسخ</a></li><li><a href="#faq">الأسئلة</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>تواصل</h3><ul><li><a href="#contact">تواصل</a></li><li><a href="en.html" lang="en">English</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 NetPath-Audit</span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+</body>
+</html>
